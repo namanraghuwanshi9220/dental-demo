@@ -28,7 +28,7 @@ export function BookServiceButton({ treatment }: BookServiceButtonProps) {
     <button
       type="button"
       onClick={handleClick}
-      className="group/button mt-6 inline-flex items-center gap-1.5 self-start rounded-lg text-[13px] font-bold text-teal-700 transition-colors hover:text-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+      className="group/button mt-6 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-4 text-[13px] font-bold text-teal-800 transition-colors hover:border-teal-300 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
     >
       Book This Service
       <ArrowRight

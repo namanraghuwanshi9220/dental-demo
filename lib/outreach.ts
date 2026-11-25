@@ -30,17 +30,17 @@ export function buildOutreachMessage(
   const liveUrl = getLiveUrl(origin, clinic.slug);
 
   return [
-    `Namaste ${clinic.name} team 🙏`,
+    `Hello ${clinic.name} team,`,
     "",
-    "Aapke clinic ke liye ek professional, mobile-friendly demo website taiyaar ki hai — patients ke liye ready to explore.",
+    "I have prepared a professional, mobile-friendly demo website for your clinic, ready for patients to explore.",
     "",
     `Live demo: ${liveUrl}`,
     "",
-    "Isme painless dental care landing page, services, patient reviews, clinic location, timings aur direct WhatsApp appointment booking sab included hai.",
+    "The site includes a complete dental care landing page, treatment details, patient reviews, clinic location and timings, plus direct WhatsApp appointment booking.",
     "",
-    "Aap ise apne clinic ke naam, photos aur details ke saath customize kar sakte hain. Ek quick look kar lijiye — koi obligation nahi. Agar pasand aaye toh main aage ki details share kar dunga.",
+    "It can be customised with your clinic's name, photos and details. Please take a quick look — there is no obligation. If you like it, I would be happy to share the next steps.",
     "",
-    "Dhanyavaad!",
+    "Thank you.",
   ].join("\n");
 }
 

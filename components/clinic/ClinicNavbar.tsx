@@ -97,7 +97,7 @@ export function ClinicNavbar({
 
           <a
             href="#book"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-teal-600 px-3 text-sm font-bold text-white shadow-lg shadow-teal-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-teal-600 hover:to-emerald-500 hover:shadow-xl hover:shadow-teal-600/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:px-4"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-teal-600 px-3 text-sm font-bold text-white shadow-lg shadow-teal-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-teal-600 hover:to-emerald-500 hover:shadow-xl hover:shadow-teal-600/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:px-4"
           >
             <CalendarDays className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">Book Appointment</span>
@@ -110,7 +110,7 @@ export function ClinicNavbar({
             aria-expanded={open}
             aria-controls="clinic-mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 lg:hidden"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function ClinicNavbar({
       {open ? (
         <div
           id="clinic-mobile-menu"
-          className="absolute inset-x-0 top-full border-t border-slate-100 bg-white/95 shadow-2xl shadow-slate-900/10 backdrop-blur-xl lg:hidden"
+          className="absolute inset-x-0 top-full border-t border-slate-100 bg-white shadow-2xl shadow-slate-900/10 lg:hidden"
         >
           <div className="mx-auto max-w-7xl px-4 pb-5 pt-2 sm:px-6">
             <div className="flex flex-col">

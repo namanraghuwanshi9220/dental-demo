@@ -104,7 +104,7 @@ The root dashboard is `noindex`, login-protected and intended for internal outre
 - **Copy All** filtered URLs in `Clinic Name | Full URL` format
 - **CSV export** with the exact columns:
   `Priority, Name, Phone, Rating, Reviews, Live Demo URL, WhatsApp Outreach Link`
-- WhatsApp message in Hinglish with the clinic's live demo URL
+- WhatsApp message in professional English with the clinic's live demo URL
 
 URLs use `window.location.origin` after hydration, so copies and exports automatically point at the current deployment domain (localhost, preview or production). During server rendering, relative paths are used.
 

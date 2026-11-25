@@ -26,7 +26,7 @@ export function MobileActionBar({ clinic }: MobileActionBarProps) {
           className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 text-sm font-bold text-white shadow-lg shadow-teal-600/20 transition-colors hover:from-teal-600 hover:to-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
         >
           <WhatsAppIcon className="size-4" />
-          WhatsApp Book
+          Book on WhatsApp
         </a>
       </div>
     </nav>

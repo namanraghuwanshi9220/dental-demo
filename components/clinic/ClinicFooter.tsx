@@ -107,7 +107,7 @@ export function ClinicFooter({ clinic }: ClinicFooterProps) {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-slate-400 transition-colors hover:text-white"
+                    className="inline-flex py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -132,7 +132,7 @@ export function ClinicFooter({ clinic }: ClinicFooterProps) {
                 <li key={treatment}>
                   <a
                     href="#services"
-                    className="text-sm text-slate-400 transition-colors hover:text-white"
+                    className="inline-flex py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
                   >
                     {treatment}
                   </a>
@@ -155,7 +155,7 @@ export function ClinicFooter({ clinic }: ClinicFooterProps) {
                   href={getDirectionsUrl(clinic)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="leading-6 text-slate-400 transition-colors hover:text-white"
+                  className="inline-block py-1 leading-6 text-slate-400 transition-colors hover:text-white"
                 >
                   {clinic.address}
                 </a>
@@ -163,7 +163,7 @@ export function ClinicFooter({ clinic }: ClinicFooterProps) {
               <li>
                 <a
                   href={getPhoneHref(clinic)}
-                  className="flex items-center gap-2.5 text-slate-400 transition-colors hover:text-white"
+                  className="flex items-center gap-2.5 py-1.5 text-slate-400 transition-colors hover:text-white"
                 >
                   <Phone
                     className="size-4 shrink-0 text-teal-400"
@@ -180,7 +180,7 @@ export function ClinicFooter({ clinic }: ClinicFooterProps) {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-slate-400 transition-colors hover:text-white"
+                  className="flex items-center gap-2.5 py-1.5 text-slate-400 transition-colors hover:text-white"
                 >
                   <WhatsAppIcon className="size-4 shrink-0 text-teal-400" />
                   WhatsApp us

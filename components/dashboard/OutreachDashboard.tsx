@@ -237,8 +237,7 @@ export function OutreachDashboard({ clinics }: OutreachDashboardProps) {
     notify(`Exported ${filteredClinics.length} clinic endpoints to CSV.`);
   }
 
-  const activeFilterStyle =
-    priority === "All" ? "h-9 px-4" : "h-9 px-4";
+  const activeFilterStyle = "h-11 w-full justify-center px-4 sm:h-9 sm:w-auto";
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#060b16] text-slate-100">
@@ -280,7 +279,7 @@ export function OutreachDashboard({ clinics }: OutreachDashboardProps) {
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300 transition-colors hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060b16]"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300 transition-colors hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060b16]"
                 >
                   <LogOut className="size-3.5" aria-hidden="true" />
                   Logout
@@ -401,7 +400,7 @@ export function OutreachDashboard({ clinics }: OutreachDashboardProps) {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
                 <span className="mr-1 hidden items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:inline-flex">
                   <TableProperties className="size-3.5" aria-hidden="true" />
                   Priority
@@ -745,7 +744,7 @@ function CopyButton({ clinic, copied, onCopy }: CopyButtonProps) {
           ? `Live URL copied for ${clinic.name}`
           : `Copy live URL for ${clinic.name}`
       }
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+      className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 lg:h-8 lg:px-2.5 lg:text-[10px] ${
         copied
           ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
           : "border-white/10 bg-white/5 text-slate-300 hover:border-teal-400/30 hover:bg-teal-400/10 hover:text-teal-200"
@@ -775,7 +774,7 @@ function EndpointActions({
   return (
     <div
       className={`flex flex-wrap items-center gap-2 ${
-        fullWidth ? "justify-stretch" : "justify-end"
+        fullWidth ? "" : "justify-end"
       }`}
     >
       <Link
@@ -783,8 +782,8 @@ function EndpointActions({
         target="_blank"
         rel="noopener noreferrer"
         prefetch={false}
-        className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 text-[10px] font-bold text-slate-300 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
-          fullWidth ? "flex-1" : ""
+        className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 text-[10px] font-bold text-slate-300 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+          fullWidth ? "h-11 flex-1 text-[11px]" : "h-8"
         }`}
       >
         Preview
@@ -794,8 +793,8 @@ function EndpointActions({
         href={buildWhatsAppOutreachLink(clinic, origin)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 text-[10px] font-bold text-emerald-300 transition-colors hover:border-emerald-400/30 hover:bg-emerald-400/15 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
-          fullWidth ? "flex-1" : ""
+        className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 text-[10px] font-bold text-emerald-300 transition-colors hover:border-emerald-400/30 hover:bg-emerald-400/15 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+          fullWidth ? "h-11 flex-1 text-[11px]" : "h-8"
         }`}
       >
         Send WhatsApp

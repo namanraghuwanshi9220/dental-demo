@@ -136,7 +136,7 @@ export function ClinicReviews({ clinic, slug }: ClinicReviewsProps) {
           <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
             <a
               href="#book"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
               Book your visit
               <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -146,7 +146,7 @@ export function ClinicReviews({ clinic, slug }: ClinicReviewsProps) {
                 href={getDirectionsUrl(clinic)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
                 <GoogleIcon className="size-3.5" />
                 View on Google

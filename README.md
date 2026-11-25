@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) for the outreach dashboard, or visit any clinic route such as [http://localhost:3000/dubey-dental-clinic](http://localhost:3000/dubey-dental-clinic).
+Open [http://localhost:3000/login](http://localhost:3000/login) for the protected outreach dashboard, or visit any clinic route such as [http://localhost:3000/dubey-dental-clinic](http://localhost:3000/dubey-dental-clinic).
 
 ### Production Build
 
@@ -34,14 +34,15 @@ npm run build
 npm start
 ```
 
-The build prerenders every clinic page as static HTML — no runtime data fetching or API routes involved.
+The build prerenders every clinic page as static HTML. The protected dashboard and login page render dynamically so access can be enforced on every request.
 
 ## Routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Outreach dashboard (search, priority filters, copy/export tools) |
-| `/[slug]` | Clinic landing page, one per entry in `data/clinics.json` |
+| `/` | Protected outreach dashboard (search, priority filters, copy/export tools) |
+| `/login` | Dashboard sign-in page (`noindex`) |
+| `/[slug]` | Public clinic landing page, one per entry in `data/clinics.json` |
 | Unknown slugs | Custom 404 via `notFound()` |
 
 ## Data Schema
@@ -95,7 +96,7 @@ Each landing page includes:
 
 ## Outreach Dashboard
 
-The root dashboard is `noindex` and intended for internal outreach:
+The root dashboard is `noindex`, login-protected and intended for internal outreach:
 
 - Live stats for total, High, Medium and Low priority clinics
 - Search by name, city or phone plus priority filter pills
@@ -107,20 +108,30 @@ The root dashboard is `noindex` and intended for internal outreach:
 
 URLs use `window.location.origin` after hydration, so copies and exports automatically point at the current deployment domain (localhost, preview or production). During server rendering, relative paths are used.
 
+### Dashboard Access
+
+Unauthenticated visitors to `/` are redirected to `/login`. Credentials are validated on the server, and a successful sign-in sets a signed, HTTP-only session cookie for 12 hours. Update the credentials in `lib/auth.ts` before sharing the deployment. Clinic landing pages remain public.
+
+For production, you can optionally set `AUTH_SECRET` to a long random string to sign sessions with a deployment-specific secret. A built-in fallback keeps zero-config deployments working.
+
 ## Project Structure
 
 ```text
 app/
   [slug]/page.tsx          # Static clinic pages, metadata, JSON-LD
-  page.tsx                 # Dashboard route
+  login/page.tsx           # Dashboard sign-in page
+  page.tsx                 # Protected dashboard route
   layout.tsx               # Fonts, global metadata, viewport
   globals.css              # Tailwind theme and utilities
 components/
+  auth/                    # Login form
   clinic/                  # Hero, services, reviews, booking, location, chrome
   dashboard/               # OutreachDashboard client component
   icons/                   # Tooth, WhatsApp and Google SVGs
   ui/                      # Shared primitives (stars)
 lib/
+  auth.ts                  # Credentials, signed sessions and cookie checks
+  auth-actions.ts          # Login/logout server actions
   clinics.ts               # Data parsing, typing and sorting
   clinic-content.ts        # Treatments, slots, testimonial content
   contact.ts               # Phone, WhatsApp, Maps and booking helpers
@@ -134,8 +145,8 @@ data/
 1. Push this project to a GitHub repository.
 2. In Vercel, **Add New → Project** and import the repository.
 3. Keep the default framework preset (**Next.js**) and default build settings.
-4. Deploy — no environment variables, database or external services are needed.
+4. Deploy — no database or external services are needed. Optionally set `AUTH_SECRET` to a long random string; the built-in fallback works without it.
 
-After deployment, open the dashboard on the production domain. The live URL column, copy-all list, CSV export and WhatsApp messages will use that domain automatically.
+After deployment, open `/login` on the production domain and sign in to reach the dashboard. The live URL column, copy-all list, CSV export and WhatsApp messages will use that domain automatically.
 
 > **Demo content:** Testimonials, review text and some clinic imagery are illustrative. Replace them with verified patient reviews and real clinic details before using a page commercially.

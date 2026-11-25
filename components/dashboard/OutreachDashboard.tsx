@@ -18,6 +18,7 @@ import {
   Flame,
   Globe,
   Layers,
+  LogOut,
   MapPin,
   Phone,
   Search,
@@ -29,6 +30,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { logoutAction } from "@/lib/auth-actions";
 import type { ClinicRecord, Priority } from "@/lib/clinics";
 import { PRIORITIES, sortClinicsForOutreach } from "@/lib/clinics";
 import {
@@ -275,6 +277,15 @@ export function OutreachDashboard({ clinics }: OutreachDashboardProps) {
                 <ShieldCheck className="size-3.5" aria-hidden="true" />
                 Internal
               </span>
+              <form action={logoutAction}>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300 transition-colors hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060b16]"
+                >
+                  <LogOut className="size-3.5" aria-hidden="true" />
+                  Logout
+                </button>
+              </form>
             </div>
           </div>
 

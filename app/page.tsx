@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { OutreachDashboard } from "@/components/dashboard/OutreachDashboard";
+import { isAuthenticated } from "@/lib/auth";
 import { getClinics } from "@/lib/clinics";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
@@ -14,7 +18,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  if (!(await isAuthenticated())) {
+    redirect("/login");
+  }
+
   const clinics = getClinics();
 
   return <OutreachDashboard clinics={clinics} />;
